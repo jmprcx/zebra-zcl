@@ -13,8 +13,9 @@ use super::ZebradCmd;
 /// Handles obtaining toplevel help as well as verbosity settings.
 #[derive(Debug, clap::Parser)]
 #[clap(
+    name = "zcld",
     version = clap::crate_version!(),
-    author="Zcash Foundation <zebra@zfnd.org>",
+    author = "Zclassic Community (fork of Zebra by the Zcash Foundation)",
     help_template = "\
 {name} {version}\n
 {author}\n
@@ -40,7 +41,7 @@ pub struct EntryPoint {
 
     /// Filter strings which override the config file and defaults
     // This can be applied to the default start command if no subcommand is provided.
-    #[clap(long, help = "tracing filters which override the zebrad.toml config")]
+    #[clap(long, help = "tracing filters which override the zcld.toml config")]
     filters: Vec<String>,
 }
 

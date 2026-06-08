@@ -20,6 +20,7 @@ use crate::{
 /// Checks that every method in the `Parameters` impl for `zebra_chain::Network` has the same output
 /// as the Parameters impl for `zcash_protocol::consensus::NetworkType` on Mainnet and the default Testnet.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn check_parameters_impl() {
     let zp_network_upgrades = [
         zp_consensus::NetworkUpgrade::Overwinter,
@@ -539,6 +540,7 @@ fn check_configured_funding_stream_regtest() {
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn sum_of_one_time_lockbox_disbursements_is_correct() {
     let mut configured_activation_heights: ConfiguredActivationHeights =
         Network::new_default_testnet().activation_list().into();

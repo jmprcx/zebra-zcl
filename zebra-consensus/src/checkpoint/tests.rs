@@ -758,6 +758,7 @@ async fn checkpoint_drop_cancel() -> Result<(), Report> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn hard_coded_mainnet_test() -> Result<(), Report> {
     hard_coded_mainnet().await
 }

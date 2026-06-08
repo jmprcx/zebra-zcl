@@ -61,20 +61,20 @@ pub mod activation_heights {
         /// The block height at which `BeforeOverwinter` activates on Mainnet.
         pub const BEFORE_OVERWINTER: Height = Height(1);
         /// The block height at which `Overwinter` activates on Mainnet.
-        pub const OVERWINTER: Height = Height(347_500);
+        pub const OVERWINTER: Height = Height(476_969);
         /// The block height at which `Sapling` activates on Mainnet.
-        pub const SAPLING: Height = Height(419_200);
+        pub const SAPLING: Height = Height(476_969);
         /// The block height at which `Blossom` activates on Mainnet.
-        pub const BLOSSOM: Height = Height(653_600);
+        pub const BLOSSOM: Height = Height(2_000_000_000);
         /// The block height at which `Heartwood` activates on Mainnet.
-        pub const HEARTWOOD: Height = Height(903_000);
+        pub const HEARTWOOD: Height = Height(2_000_000_000);
         /// The block height at which `Canopy` activates on Mainnet.
-        pub const CANOPY: Height = Height(1_046_400);
+        pub const CANOPY: Height = Height(2_000_000_000);
         /// The block height at which `NU5` activates on Mainnet.
-        pub const NU5: Height = Height(1_687_104);
+        pub const NU5: Height = Height(2_000_000_000);
         /// The block height at which `NU6` activates on Mainnet.
-        pub const NU6: Height = Height(2_726_400);
+        pub const NU6: Height = Height(2_000_000_000);
         /// The block height at which `NU6.1` activates on Mainnet.
-        pub const NU6_1: Height = Height(3_146_400);
+        pub const NU6_1: Height = Height(2_000_000_000);
     }
 }

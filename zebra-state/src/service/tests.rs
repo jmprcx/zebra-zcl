@@ -380,6 +380,7 @@ proptest! {
 
     /// Test there is at least one transaction with a valid `network_upgrade` in the legacy check.
     #[test]
+    #[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, network upgrades, commitments) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
     fn at_least_one_transaction_with_valid_network_upgrade(
         (network, nu_activation_height, chain) in partial_nu5_chain_strategy(5, true, UNDER_LEGACY_CHAIN_LIMIT, NetworkUpgrade::Canopy)
     ) {

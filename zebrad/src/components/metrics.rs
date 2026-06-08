@@ -37,7 +37,7 @@ impl MetricsEndpoint {
                 }
                 Err(e) => panic!(
                     "Opening metrics endpoint listener {addr:?} failed: {e:?}. \
-                     Hint: Check if another zebrad or zcashd process is running. \
+                     Hint: Check if another zcld or zcashd process is running. \
                      Try changing the metrics endpoint_addr in the Zebra config.",
                 ),
             }
@@ -53,7 +53,7 @@ impl MetricsEndpoint {
             warn!(
                 ?addr,
                 "unable to activate configured metrics endpoint: \
-                 enable the 'prometheus' feature when compiling zebrad",
+                 enable the 'prometheus' feature when compiling zcld",
             );
         }
 

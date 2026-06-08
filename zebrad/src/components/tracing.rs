@@ -325,5 +325,5 @@ fn disk_default_log_file(
 fn default_log_file() -> Option<PathBuf> {
     dirs::state_dir()
         .or_else(dirs::data_local_dir)
-        .map(|dir| dir.join("zebrad.log"))
+        .map(|dir| dir.join("zcld.log"))
 }

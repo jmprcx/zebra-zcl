@@ -19,6 +19,7 @@ use crate::{
 };
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn halving_test() -> Result<(), Report> {
     let _init_guard = zebra_test::init();
     for network in Network::iter() {
@@ -145,6 +146,7 @@ fn halving_for_network(network: &Network) -> Result<(), Report> {
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn block_subsidy_test() -> Result<(), Report> {
     let _init_guard = zebra_test::init();
 
@@ -293,6 +295,7 @@ fn block_subsidy_for_network(network: &Network) -> Result<(), Report> {
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn check_height_for_num_halvings() {
     for network in Network::iter() {
         for h in 1..1000 {

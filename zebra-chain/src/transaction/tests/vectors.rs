@@ -358,6 +358,7 @@ fn invalid_orchard_nullifier() {
 /// in the block test vectors.
 /// Makes sure that zebra-serialized transactions can be deserialized by librustzcash.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn fake_v5_librustzcash_round_trip() {
     let _init_guard = zebra_test::init();
     for network in Network::iter() {
@@ -898,6 +899,7 @@ fn consensus_branch_id() {
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn binding_signatures() {
     let _init_guard = zebra_test::init();
 

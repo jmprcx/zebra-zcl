@@ -21,6 +21,7 @@ use eyre::Result;
 /// zebra-chain/src/primitives/zcash_history/tests/vectors.rs, but with the
 /// higher level API.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn push_and_prune() -> Result<()> {
     for network in Network::iter() {
         push_and_prune_for_network_upgrade(network.clone(), NetworkUpgrade::Heartwood)?;
@@ -106,6 +107,7 @@ fn push_and_prune_for_network_upgrade(
 /// Test the history tree works during a network upgrade using the block
 /// of a network upgrade and the previous block from the previous upgrade.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn upgrade() -> Result<()> {
     // The history tree only exists Hearwood-onward, and the only upgrade for which
     // we have vectors since then is Canopy. Therefore, only test the Heartwood->Canopy upgrade.

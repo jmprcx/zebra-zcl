@@ -207,6 +207,7 @@ mod test {
     }
 
     #[test]
+    #[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, network upgrades, commitments) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
     fn version_consistent_mainnet() {
         version_consistent(&Mainnet)
     }

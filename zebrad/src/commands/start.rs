@@ -107,7 +107,7 @@ use crate::components;
 #[derive(Command, Debug, Default, clap::Parser)]
 pub struct StartCmd {
     /// Filter strings which override the config file and defaults
-    #[clap(help = "tracing filters which override the zebrad.toml config")]
+    #[clap(help = "tracing filters which override the zcld.toml config")]
     filters: Vec<String>,
 }
 
@@ -624,7 +624,7 @@ impl StartCmd {
 impl Runnable for StartCmd {
     /// Start the application.
     fn run(&self) {
-        info!("Starting zebrad");
+        info!("Starting zcld");
         let rt = APPLICATION
             .state()
             .components_mut()
@@ -636,7 +636,7 @@ impl Runnable for StartCmd {
         rt.expect("runtime should not already be taken")
             .run(self.start());
 
-        info!("stopping zebrad");
+        info!("stopping zcld");
     }
 }
 

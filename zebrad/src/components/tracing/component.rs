@@ -117,7 +117,7 @@ impl Tracing {
             }
 
             eprintln!(
-                "Thank you for running a {} zebrad {} node!",
+                "Thank you for running a {} Zebra-ZCL {} node!",
                 network.lowercase_name(),
                 build_version()
             );
@@ -333,7 +333,7 @@ impl Tracing {
                 warn!(
                     flamegraph = ?flame_root,
                     "unable to activate configured flamegraph: \
-                     enable the 'flamegraph' feature when compiling zebrad",
+                     enable the 'flamegraph' feature when compiling zcld",
                 );
             }
         }
@@ -344,7 +344,7 @@ impl Tracing {
             } else {
                 warn!(
                     "unable to activate configured journald tracing: \
-                     enable the 'journald' feature when compiling zebrad",
+                     enable the 'journald' feature when compiling zcld",
                 );
             }
         }
@@ -377,7 +377,7 @@ impl Tracing {
             warn!(
                 endpoint = ?config.opentelemetry_endpoint,
                 "unable to activate OpenTelemetry tracing: \
-                 enable the 'opentelemetry' feature when compiling zebrad",
+                 enable the 'opentelemetry' feature when compiling zcld",
             );
         }
 
@@ -397,9 +397,7 @@ impl Tracing {
 
             info!(?progress_bar_config, "activated progress bars");
         } else {
-            info!(
-                "set 'tracing.progress_bar =\"summary\"' in zebrad.toml to activate progress bars"
-            );
+            info!("set 'tracing.progress_bar =\"summary\"' in zcld.toml to activate progress bars");
         }
 
         Ok(Self {

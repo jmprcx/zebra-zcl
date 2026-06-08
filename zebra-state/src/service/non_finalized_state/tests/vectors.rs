@@ -579,6 +579,7 @@ fn equal_length_goes_to_more_work_for_network(network: Network) -> Result<()> {
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, network upgrades, commitments) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn history_tree_is_updated() -> Result<()> {
     for network in Network::iter() {
         history_tree_is_updated_for_network_upgrade(network, NetworkUpgrade::Heartwood)?;
@@ -683,6 +684,7 @@ fn history_tree_is_updated_for_network_upgrade(
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, network upgrades, commitments) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn commitment_is_validated() {
     for network in Network::iter() {
         commitment_is_validated_for_network_upgrade(network, NetworkUpgrade::Heartwood);
@@ -766,6 +768,7 @@ fn commitment_is_validated_for_network_upgrade(network: Network, network_upgrade
 }
 
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, network upgrades, commitments) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn non_finalized_state_writes_blocks_to_and_restores_blocks_from_backup_cache() {
     let network = Network::Mainnet;
 

@@ -33,6 +33,11 @@ pub(crate) const SOLUTION_SIZE: usize = 1344;
 /// The size of an Equihash solution in bytes on Regtest (always 36).
 pub(crate) const REGTEST_SOLUTION_SIZE: usize = 36;
 
+/// The size of a Zclassic Equihash (192,7) solution in bytes (always 400).
+///
+/// Zclassic switched from Equihash (200,9) to (192,7) around block 585,318.
+pub(crate) const ZCLASSIC_SOLUTION_SIZE: usize = 400;
+
 /// Equihash Solution in compressed format.
 ///
 /// A wrapper around `[u8; n]` where `n` is the solution size because
@@ -49,6 +54,8 @@ pub enum Solution {
     Common(#[serde(with = "BigArray")] [u8; SOLUTION_SIZE]),
     /// Equihash solution on Regtest
     Regtest(#[serde(with = "BigArray")] [u8; REGTEST_SOLUTION_SIZE]),
+    /// Zclassic Equihash (192,7) solution (post-block-585,318)
+    Zclassic(#[serde(with = "BigArray")] [u8; ZCLASSIC_SOLUTION_SIZE]),
 }
 
 impl Solution {
@@ -64,6 +71,7 @@ impl Solution {
         match self {
             Solution::Common(solution) => solution.as_slice(),
             Solution::Regtest(solution) => solution.as_slice(),
+            Solution::Zclassic(solution) => solution.as_slice(),
         }
     }
 
@@ -73,8 +81,13 @@ impl Solution {
         // TODO:
         // - Add Equihash parameters field to `testnet::Parameters`
         // - Update `Solution::Regtest` variant to hold a `Vec` to support arbitrary parameters - rename to `Other`
-        let n = 200;
-        let k = 9;
+        //
+        // Zclassic uses Equihash (192,7) from around block 585,318 onward;
+        // the solution variant selects the parameters since the sizes differ.
+        let (n, k) = match self {
+            Solution::Zclassic(_) => (192, 7),
+            Solution::Common(_) | Solution::Regtest(_) => (200, 9),
+        };
         let nonce = &header.nonce;
 
         let mut input = Vec::new();
@@ -105,6 +118,11 @@ impl Solution {
                 let mut bytes = [0; REGTEST_SOLUTION_SIZE];
                 bytes.copy_from_slice(solution);
                 Ok(Self::Regtest(bytes))
+            }
+            ZCLASSIC_SOLUTION_SIZE => {
+                let mut bytes = [0; ZCLASSIC_SOLUTION_SIZE];
+                bytes.copy_from_slice(solution);
+                Ok(Self::Zclassic(bytes))
             }
             _unexpected_len => Err(SerializationError::Parse(
                 "incorrect equihash solution size",

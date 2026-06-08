@@ -1,5 +1,11 @@
 # Cargo files
 /coverage-target/
+# Local Claude Code settings
+.claude/
+# Stray local checkpoint backups
+/main-checkpoints.txt
+/main-checkpoints.txt.backup
+/.main-checkpoints.txt.backup.kate-swp
 # Legacy Zebra state (alpha versions only)
 .zebra-state/
 # Nix configs

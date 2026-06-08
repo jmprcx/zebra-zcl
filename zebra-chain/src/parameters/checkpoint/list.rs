@@ -56,7 +56,7 @@ impl Network {
     pub fn genesis_hash(&self) -> block::Hash {
         match self {
             // zcash-cli getblockhash 0
-            Network::Mainnet => "00040fe8ec8471911baa1db1266ea15dd06b4a8a5c453883c000b031973dce08"
+            Network::Mainnet => "0007104ccda289427919efc39dc9e4d499804b7bebc22df55f8b834301260602"
                 .parse()
                 .expect("hard-coded hash parses"),
             // See `zebra_chain::parameters::network::testnet` for more details.

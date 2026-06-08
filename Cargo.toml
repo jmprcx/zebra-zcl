@@ -18,11 +18,15 @@ members = [
 resolver = "2"
 
 [workspace.package]
-authors = ["Zcash Foundation <zebra@zfnd.org>"]
+# Zebra-ZCL is a fork of Zebra (Zcash Foundation). Upstream attribution is preserved.
+authors = [
+    "Zclassic Community",
+    "Zcash Foundation <zebra@zfnd.org>",
+]
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/ZcashFoundation/zebra"
-homepage = "https://zfnd.org/zebra/"
-keywords = ["zebra", "zcash"]
+repository = "https://github.com/z-classic/zebra-zcl"
+homepage = "https://github.com/z-classic/zebra-zcl"
+keywords = ["zclassic", "zcl", "zebra", "validator"]
 rust-version = "1.85.1"
 edition = "2021"
 

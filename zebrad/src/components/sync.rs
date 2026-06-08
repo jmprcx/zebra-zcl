@@ -172,6 +172,20 @@ pub(super) const BLOCK_DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(20);
 /// So we allow about half the spurious timeout, which might cause some re-downloads.
 pub(super) const BLOCK_VERIFY_TIMEOUT: Duration = Duration::from_secs(8 * 60);
 
+/// How long the syncer waits for *any* in-flight block download or verification to
+/// complete while it is paused at the lookahead limit, before assuming it has stalled.
+///
+/// Some peers (notably `zclassicd`) skip blocks when answering a `getblocks` locator,
+/// which leaves a gap below the lookahead window. The checkpoint verifier can never
+/// complete the range containing that gap, so those downloads sit in-flight forever and
+/// the lookahead pause deadlocks until [`BLOCK_VERIFY_TIMEOUT`] fires (8 minutes).
+///
+/// When nothing completes within this shorter window, we break out of the pause and let
+/// the syncer restart, which re-requests the missing blocks via `obtain_tips`' full block
+/// locator. This must be larger than [`BLOCK_DOWNLOAD_TIMEOUT`] so a merely slow (not
+/// stalled) download isn't mistaken for a stall.
+const SYNC_STALL_TIMEOUT: Duration = Duration::from_secs(25);
+
 /// A shorter timeout used for the first few blocks after the final checkpoint.
 ///
 /// This is a workaround for bug #5125, where the first fully validated blocks
@@ -539,20 +553,43 @@ where
         self.request_genesis().await?;
 
         loop {
-            if self.try_to_sync().await.is_err() {
+            // Track whether this sync round actually advanced the chain tip.
+            let tip_before = self.latest_chain_tip.best_tip_height();
+
+            let sync_error = self.try_to_sync().await.is_err();
+            if sync_error {
                 self.downloads.cancel_all();
             }
 
             self.update_metrics();
 
-            let restart_delay = if self.is_regtest {
+            let tip_after = self.latest_chain_tip.best_tip_height();
+
+            // Some peers (e.g. zclassicd) skip blocks when answering a `getblocks` locator,
+            // so `extend_tips` fails and we exhaust our prospective tips after committing just
+            // one checkpoint via `obtain_tips`, or stall entirely behind an unverifiable gap.
+            // Either way, restarting immediately lets `obtain_tips` re-request the missing
+            // blocks with a full block locator.
+            let made_progress = !sync_error && tip_after > tip_before;
+
+            // While we're still below the final checkpoint we're definitely in initial block
+            // download, where recovering from these peers' skipped-block responses can take a
+            // few rounds. Keep the restart fast throughout, so a single gap doesn't cost a full
+            // `SYNC_RESTART_DELAY`. We only use the long delay once we're at the checkpoint tip
+            // and no longer making progress (caught up to the network, or following a fork).
+            let in_checkpoint_download =
+                tip_after.is_none_or(|tip| tip < self.max_checkpoint_height);
+
+            let restart_delay = if self.is_regtest || made_progress || in_checkpoint_download {
                 REGTEST_SYNC_RESTART_DELAY
             } else {
                 SYNC_RESTART_DELAY
             };
             info!(
                 timeout = ?restart_delay,
-                state_tip = ?self.latest_chain_tip.best_tip_height(),
+                state_tip = ?tip_after,
+                made_progress,
+                in_checkpoint_download,
                 "waiting to restart sync"
             );
             sleep(restart_delay).await;
@@ -642,10 +679,31 @@ where
                 "waiting for pending blocks",
             );
 
-            let response = self.downloads.next().await.expect("downloads is nonempty");
-
-            self.handle_block_response(response)?;
-            self.update_metrics();
+            match timeout(SYNC_STALL_TIMEOUT, self.downloads.next()).await {
+                Ok(Some(response)) => {
+                    self.handle_block_response(response)?;
+                    self.update_metrics();
+                }
+                // The download stream is never exhausted while in-flight blocks remain,
+                // but handle it defensively rather than unwrapping.
+                Ok(None) => break,
+                Err(_elapsed) => {
+                    // No download or verification has completed for a while, even though
+                    // we're at the lookahead limit. This usually means a peer skipped
+                    // blocks in a `getblocks` response, leaving an unverifiable gap below
+                    // the lookahead window. Cancel the stuck downloads and break out so the
+                    // syncer restarts and re-requests the gap with a full block locator.
+                    warn!(
+                        in_flight = self.downloads.in_flight(),
+                        state_tip = ?self.latest_chain_tip.best_tip_height(),
+                        "sync stalled at lookahead limit; restarting to re-request missing blocks",
+                    );
+                    self.downloads.cancel_all();
+                    self.prospective_tips.clear();
+                    self.update_metrics();
+                    return Ok(IndexSet::new());
+                }
+            }
         }
 
         // Once we're below the lookahead limit, we can request more blocks or hashes.

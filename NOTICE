@@ -1,0 +1,23 @@
+Zebra-ZCL
+=========
+
+Zebra-ZCL is a Zclassic (ZCL) validator node.
+
+It is a fork of Zebra, the Zcash node implementation developed by the
+Zcash Foundation:
+
+    Zebra
+    Copyright (c) 2019-2024 Zcash Foundation
+    https://github.com/ZcashFoundation/zebra
+
+Zebra is licensed under the MIT License and the Apache License, Version 2.0.
+Zebra-ZCL retains that dual license; see LICENSE-MIT and LICENSE-APACHE.
+
+Modifications in this fork adapt Zebra to validate and sync the Zclassic
+chain instead of Zcash (genesis, Equihash parameters, network upgrade
+schedule, founders-reward removal, networking ports/seeds, and the node
+binary name `zcld`). See docs/zclassic.md for the full change map.
+
+Zebra-ZCL is an independent, community-maintained fork. It is not affiliated
+with, sponsored by, or endorsed by the Zcash Foundation. Upstream Zebra
+remains the canonical Zcash node implementation.

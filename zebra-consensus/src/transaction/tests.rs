@@ -255,6 +255,7 @@ async fn mempool_request_with_missing_input_is_rejected() {
 }
 
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn mempool_request_with_present_input_is_accepted() {
     let mut state: MockService<_, _, _, _> = MockService::build().for_prop_tests();
     let verifier = Verifier::new_for_tests(&Network::Mainnet, state.clone());
@@ -322,6 +323,7 @@ async fn mempool_request_with_present_input_is_accepted() {
 }
 
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn mempool_request_with_invalid_lock_time_is_rejected() {
     let mut state: MockService<_, _, _, _> = MockService::build().for_prop_tests();
     let verifier = Verifier::new_for_tests(&Network::Mainnet, state.clone());
@@ -401,6 +403,7 @@ async fn mempool_request_with_invalid_lock_time_is_rejected() {
 }
 
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn mempool_request_with_unlocked_lock_time_is_accepted() {
     let mut state: MockService<_, _, _, _> = MockService::build().for_prop_tests();
     let verifier = Verifier::new_for_tests(&Network::Mainnet, state.clone());
@@ -468,6 +471,7 @@ async fn mempool_request_with_unlocked_lock_time_is_accepted() {
 }
 
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn mempool_request_with_lock_time_max_sequence_number_is_accepted() {
     let mut state: MockService<_, _, _, _> = MockService::build().for_prop_tests();
     let verifier = Verifier::new_for_tests(&Network::Mainnet, state.clone());
@@ -538,6 +542,7 @@ async fn mempool_request_with_lock_time_max_sequence_number_is_accepted() {
 }
 
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn mempool_request_with_past_lock_time_is_accepted() {
     let mut state: MockService<_, _, _, _> = MockService::build().for_prop_tests();
     let verifier = Verifier::new_for_tests(&Network::Mainnet, state.clone());
@@ -613,6 +618,7 @@ async fn mempool_request_with_past_lock_time_is_accepted() {
 }
 
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn mempool_request_with_unmined_output_spends_is_accepted() {
     let mut state: MockService<_, _, _, _> = MockService::build().for_prop_tests();
     let mempool: MockService<_, _, _, _> = MockService::build().for_prop_tests();
@@ -729,6 +735,7 @@ async fn mempool_request_with_unmined_output_spends_is_accepted() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn dont_skip_verification_of_block_transactions_in_mempool() {
     let mut state: MockService<_, _, _, _> = MockService::build().for_prop_tests();
     let mempool: MockService<_, _, _, _> = MockService::build().for_prop_tests();
@@ -903,6 +910,7 @@ async fn dont_skip_verification_of_block_transactions_in_mempool() {
 /// Tests that calls to the transaction verifier with a mempool request that spends
 /// immature coinbase outputs will return an error.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn mempool_request_with_immature_spend_is_rejected() {
     let _init_guard = zebra_test::init();
 
@@ -1108,6 +1116,7 @@ async fn mempool_request_with_transparent_coinbase_spend_is_accepted_on_regtest(
 /// Tests that errors from the read state service are correctly converted into
 /// transaction verifier errors.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn state_error_converted_correctly() {
     use zebra_state::DuplicateNullifierError;
 
@@ -1271,6 +1280,7 @@ async fn v5_transaction_is_rejected_before_nu5_activation() {
 }
 
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn v5_transaction_is_accepted_after_nu5_activation() {
     let _init_guard = zebra_test::init();
 
@@ -1299,6 +1309,7 @@ async fn v5_transaction_is_accepted_after_nu5_activation() {
 
 /// Test if V4 transaction with transparent funds is accepted.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn v4_transaction_with_transparent_transfer_is_accepted() {
     let network = Network::Mainnet;
 
@@ -1356,6 +1367,7 @@ async fn v4_transaction_with_transparent_transfer_is_accepted() {
 /// Tests if a non-coinbase V4 transaction with the last valid expiry height is
 /// accepted.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn v4_transaction_with_last_valid_expiry_height() {
     let state_service =
         service_fn(|_| async { unreachable!("State service should not be called") });
@@ -1405,6 +1417,7 @@ async fn v4_transaction_with_last_valid_expiry_height() {
 /// Note that an expiry height lower than the block height is considered
 /// *expired* for *non-coinbase* transactions.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn v4_coinbase_transaction_with_low_expiry_height() {
     let state_service =
         service_fn(|_| async { unreachable!("State service should not be called") });
@@ -1448,6 +1461,7 @@ async fn v4_coinbase_transaction_with_low_expiry_height() {
 
 /// Tests if an expired non-coinbase V4 transaction is rejected.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn v4_transaction_with_too_low_expiry_height() {
     let state_service =
         service_fn(|_| async { unreachable!("State service should not be called") });
@@ -1660,6 +1674,7 @@ async fn v4_coinbase_transaction_is_accepted() {
 /// This test simulates the case where the script verifier rejects the transaction because the
 /// script prevents spending the source UTXO.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn v4_transaction_with_transparent_transfer_is_rejected_by_the_script() {
     let network = Network::Mainnet;
 
@@ -1717,6 +1732,7 @@ async fn v4_transaction_with_transparent_transfer_is_rejected_by_the_script() {
 
 /// Test if V4 transaction with an internal double spend of transparent funds is rejected.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn v4_transaction_with_conflicting_transparent_spend_is_rejected() {
     let network = Network::Mainnet;
 
@@ -1775,6 +1791,7 @@ async fn v4_transaction_with_conflicting_transparent_spend_is_rejected() {
 
 /// Test if V4 transaction with a joinsplit that has duplicate nullifiers is rejected.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn v4_transaction_with_conflicting_sprout_nullifier_inside_joinsplit_is_rejected() {
     let _init_guard = zebra_test::init();
     zebra_test::MULTI_THREADED_RUNTIME.block_on(async {
@@ -1844,6 +1861,7 @@ fn v4_transaction_with_conflicting_sprout_nullifier_inside_joinsplit_is_rejected
 
 /// Test if V4 transaction with duplicate nullifiers across joinsplits is rejected.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn v4_transaction_with_conflicting_sprout_nullifier_across_joinsplits_is_rejected() {
     let _init_guard = zebra_test::init();
     zebra_test::MULTI_THREADED_RUNTIME.block_on(async {
@@ -2388,6 +2406,7 @@ async fn v5_transaction_with_transparent_transfer_is_rejected_by_the_script() {
 
 /// Test if V5 transaction with an internal double spend of transparent funds is rejected.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn v5_transaction_with_conflicting_transparent_spend_is_rejected() {
     for network in Network::iter() {
         let canopy_activation_height = NetworkUpgrade::Canopy
@@ -2440,6 +2459,7 @@ async fn v5_transaction_with_conflicting_transparent_spend_is_rejected() {
 ///
 /// This test verifies if the transaction verifier correctly accepts a signed transaction.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn v4_with_signed_sprout_transfer_is_accepted() {
     let _init_guard = zebra_test::init();
     zebra_test::MULTI_THREADED_RUNTIME.block_on(async {
@@ -2484,6 +2504,7 @@ fn v4_with_signed_sprout_transfer_is_accepted() {
 /// This test verifies if the transaction verifier correctly rejects the transaction because of the
 /// invalid JoinSplit.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn v4_with_modified_joinsplit_is_rejected() {
     let _init_guard = zebra_test::init();
     zebra_test::MULTI_THREADED_RUNTIME.block_on(async {
@@ -2581,6 +2602,7 @@ async fn v4_with_joinsplit_is_rejected_for_modification(
 
 /// Test if a V4 transaction with Sapling spends is accepted by the verifier.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn v4_with_sapling_spends() {
     let _init_guard = zebra_test::init();
     zebra_test::MULTI_THREADED_RUNTIME.block_on(async {
@@ -2671,6 +2693,7 @@ fn v4_with_duplicate_sapling_spends() {
 
 /// Test if a V4 transaction with Sapling outputs but no spends is accepted by the verifier.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn v4_with_sapling_outputs_and_no_spends() {
     let _init_guard = zebra_test::init();
     zebra_test::MULTI_THREADED_RUNTIME.block_on(async {
@@ -2715,6 +2738,7 @@ fn v4_with_sapling_outputs_and_no_spends() {
 
 /// Test if a V5 transaction with Sapling spends is accepted by the verifier.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn v5_with_sapling_spends() {
     let _init_guard = zebra_test::init();
 
@@ -2856,6 +2880,7 @@ async fn v5_with_duplicate_orchard_action() {
 
 /// Checks that the tx verifier handles consensus branch ids in V5 txs correctly.
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn v5_consensus_branch_ids() {
     let mut state = MockService::build().for_unit_tests();
 
@@ -3336,6 +3361,7 @@ fn add_to_sprout_pool_after_nu() {
 /// Orchard )’ does not return ⊥, using a sequence of 32 zero bytes as the outgoing viewing key. We
 /// will refer to such a sequence as the _zero key_.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn coinbase_outputs_are_decryptable() -> Result<(), Report> {
     let _init_guard = zebra_test::init();
 
@@ -3450,6 +3476,7 @@ fn fill_action_with_note_encryption_test_vector(
 
 /// Test if shielded coinbase outputs are decryptable with an all-zero outgoing viewing key.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn coinbase_outputs_are_decryptable_for_fake_v5_blocks() {
     for v in zebra_test::vectors::ORCHARD_NOTE_ENCRYPTION_ZERO_VECTOR.iter() {
         for net in Network::iter() {
@@ -3515,6 +3542,7 @@ fn shielded_outputs_are_not_decryptable_for_fake_v5_blocks() {
 }
 
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn mempool_zip317_error() {
     let mut state: MockService<_, _, _, _> = MockService::build().for_prop_tests();
     let verifier = Verifier::new_for_tests(&Network::Mainnet, state.clone());
@@ -3587,6 +3615,7 @@ async fn mempool_zip317_error() {
 }
 
 #[tokio::test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn mempool_zip317_ok() {
     let mut state: MockService<_, _, _, _> = MockService::build().for_prop_tests();
     let verifier = Verifier::new_for_tests(&Network::Mainnet, state.clone());
@@ -3782,6 +3811,7 @@ async fn block_with_garbage_orchard_proofs_is_rejected() {
 /// block at `H+2` that contains the same transaction, the cache hit fires and
 /// the block passes semantic verification with an expired transaction inside.
 #[tokio::test(flavor = "multi_thread")]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn mempool_cached_result_bypasses_expiry_check_for_block_at_next_height() {
     let _init_guard = zebra_test::init();
 

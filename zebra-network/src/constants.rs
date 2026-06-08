@@ -411,7 +411,9 @@ lazy_static! {
     pub static ref INITIAL_MIN_NETWORK_PROTOCOL_VERSION: HashMap<NetworkKind, Version> = {
         let mut hash_map = HashMap::new();
 
-        hash_map.insert(NetworkKind::Mainnet, Version::min_specified_for_upgrade(&Mainnet, Nu6));
+        // Zclassic mainnet peers advertise protocol version 170011 (Buttercup), so accept
+        // any peer at or above the pre-Overwinter floor to allow connecting to the ZCL network.
+        hash_map.insert(NetworkKind::Mainnet, Version(170_002));
         hash_map.insert(NetworkKind::Testnet, Version::min_specified_for_upgrade(&Network::new_default_testnet(), Nu6));
         hash_map.insert(NetworkKind::Regtest, Version::min_specified_for_upgrade(&Network::new_regtest(Default::default()), Nu6));
 

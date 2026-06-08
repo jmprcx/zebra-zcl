@@ -13,6 +13,7 @@ use super::*;
 
 /// Checks that the Mainnet funding stream values are correct.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn test_funding_stream_values() -> Result<(), Report> {
     let _init_guard = zebra_test::init();
     let network = &Network::Mainnet;

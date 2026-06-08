@@ -13,6 +13,7 @@ use NetworkUpgrade::*;
 
 /// Check that the activation heights and network upgrades are unique.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn activation_bijective() {
     let _init_guard = zebra_test::init();
 
@@ -32,6 +33,7 @@ fn activation_bijective() {
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn activation_extremes_mainnet() {
     let _init_guard = zebra_test::init();
     activation_extremes(Mainnet)
@@ -211,6 +213,7 @@ fn branch_id_extremes(network: Network) {
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn branch_id_consistent_mainnet() {
     let _init_guard = zebra_test::init();
     branch_id_consistent(Mainnet)

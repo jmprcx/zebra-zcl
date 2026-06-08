@@ -129,7 +129,7 @@ where
 
     let listener = tokio::net::TcpListener::bind(listen_addr)
             .await
-            .unwrap_or_else(|e| panic!("Opening health endpoint listener {listen_addr:?} failed: {e:?}. Hint: Check if another zebrad is running, or change the health listen_addr in the config."));
+            .unwrap_or_else(|e| panic!("Opening health endpoint listener {listen_addr:?} failed: {e:?}. Hint: Check if another zcld is running, or change the health listen_addr in the config."));
 
     let local = listener.local_addr().unwrap_or_else(|err| {
         tracing::warn!(?err, "failed to read local addr from TcpListener");

@@ -75,7 +75,7 @@ pub struct CopyStateCmd {
     target_config_path: Option<PathBuf>,
 
     /// Filter strings which override the config file and defaults
-    #[clap(help = "tracing filters which override the zebrad.toml config")]
+    #[clap(help = "tracing filters which override the zcld.toml config")]
     filters: Vec<String>,
 }
 

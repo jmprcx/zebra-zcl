@@ -55,7 +55,7 @@ impl TracingEndpoint {
         if config.tracing.endpoint_addr.is_some() && !cfg!(feature = "filter-reload") {
             warn!(addr = ?config.tracing.endpoint_addr,
                   "unable to activate configured tracing filter endpoint: \
-                   enable the 'filter-reload' feature when compiling zebrad",
+                   enable the 'filter-reload' feature when compiling zcld",
             );
         }
 
@@ -89,7 +89,7 @@ impl TracingEndpoint {
                     Err(err) => {
                         panic!(
                             "Opening tracing endpoint listener {addr:?} failed: {err:?}. \
-                            Hint: Check if another zebrad or zcashd process is running. \
+                            Hint: Check if another zcld or zcashd process is running. \
                             Try changing the tracing endpoint_addr in the Zebra config.",
                         );
                     }

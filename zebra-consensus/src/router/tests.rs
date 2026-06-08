@@ -140,6 +140,7 @@ static STATE_VERIFY_TRANSCRIPT_GENESIS: Lazy<
 });
 
 #[tokio::test(flavor = "multi_thread")]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn verify_checkpoint_test() -> Result<(), Report> {
     verify_checkpoint(Config {
         checkpoint_sync: true,
@@ -212,6 +213,7 @@ async fn verify_fail_no_coinbase() -> Result<(), Report> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn round_trip_checkpoint_test() -> Result<(), Report> {
     round_trip_checkpoint().await
 }
@@ -237,6 +239,7 @@ async fn round_trip_checkpoint() -> Result<(), Report> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 async fn verify_fail_add_block_checkpoint_test() -> Result<(), Report> {
     verify_fail_add_block_checkpoint().await
 }

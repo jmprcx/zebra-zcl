@@ -79,6 +79,13 @@ impl Block {
     ///
     /// Verified blocks have a valid height.
     pub fn coinbase_height(&self) -> Option<Height> {
+        // The genesis block's coinbase predates BIP34 height encoding, so its
+        // script bytes parse as a garbage height. Genesis blocks are uniquely
+        // identified by an all-zero previous block hash, and are always height 0.
+        if self.header.previous_block_hash == Hash([0; 32]) {
+            return Some(Height(0));
+        }
+
         self.transactions
             .first()
             .and_then(|tx| tx.inputs().first())

@@ -1,173 +1,143 @@
-![Zebra logotype](https://zfnd.org/wp-content/uploads/2022/03/zebra-logotype.png)
+# Zebra-ZCL
 
----
+**A [Zclassic](https://zclassic.org) validator node, written in Rust.**
 
-[![Unit Tests](https://github.com/ZcashFoundation/zebra/actions/workflows/tests-unit.yml/badge.svg)](https://github.com/ZcashFoundation/zebra/actions/workflows/tests-unit.yml)
-[![Lint](https://github.com/ZcashFoundation/zebra/actions/workflows/lint.yml/badge.svg)](https://github.com/ZcashFoundation/zebra/actions/workflows/lint.yml)
-[![Integration Tests (GCP)](https://github.com/ZcashFoundation/zebra/actions/workflows/zfnd-ci-integration-tests-gcp.yml/badge.svg)](https://github.com/ZcashFoundation/zebra/actions/workflows/zfnd-ci-integration-tests-gcp.yml)
-[![codecov](https://codecov.io/gh/ZcashFoundation/zebra/branch/main/graph/badge.svg)](https://codecov.io/gh/ZcashFoundation/zebra)
-[![Build docs](https://github.com/ZcashFoundation/zebra/actions/workflows/book.yml/badge.svg)](https://github.com/ZcashFoundation/zebra/actions/workflows/book.yml)
-[![Deploy Nodes (GCP)](https://github.com/ZcashFoundation/zebra/actions/workflows/zfnd-deploy-nodes-gcp.yml/badge.svg)](https://github.com/ZcashFoundation/zebra/actions/workflows/zfnd-deploy-nodes-gcp.yml)
+Zebra-ZCL is a fork of the Zcash Foundation's [Zebra](https://github.com/ZcashFoundation/zebra)
+node, adapted to validate and sync the **Zclassic (ZCL)** chain instead of Zcash. It reuses
+Zebra's networking, state, and checkpoint-verification engine, with Zclassic's genesis,
+Equihash parameters, and upgrade schedule swapped in.
+
 ![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)
 
-- [Getting Started](#getting-started)
-  - [Docker](#docker)
-  - [Manual Install](#manual-install)
-- [CI/CD Architecture](#cicd-architecture)
+- [What this is](#what-this-is)
+- [Status & scope](#status--scope)
+- [Building](#building)
+- [Running](#running)
+- [Talking to the node](#talking-to-the-node)
+- [How it differs from Zebra/Zcash](#how-it-differs-from-zebrazcash)
 - [Documentation](#documentation)
-- [User support](#user-support)
-- [Security](#security)
-- [License](#license)
+- [License & attribution](#license--attribution)
 
-[Zebra](https://zebra.zfnd.org/) is a Zcash full node written in Rust.
+## What this is
 
-## Getting Started
+Zebra-ZCL is a **validator node**: it connects to the Zclassic peer-to-peer network,
+downloads blocks, verifies them against Zclassic's consensus rules via checkpoints, and
+serves a zcashd-compatible JSON-RPC interface. Like Zebra, it deliberately excludes wallet,
+mining-pool, and block-explorer functionality.
 
-You can run Zebra using our [Docker
-image](https://hub.docker.com/r/zfnd/zebra/tags) or you can install it manually.
+The node command is **`zcld`**.
 
-### Docker
+## Status & scope
 
-This command will run our latest release, and sync it to the tip:
+Zebra-ZCL performs **checkpoint-based historical sync** of the Zclassic chain:
 
-```sh
-docker run -d \
-  --name zebra \
-  -p 8233:8233 \
-  -v zebrad-cache:/home/zebra/.cache/zebra \
-  zfnd/zebra:latest
-```
+- ✅ Connects to the Zclassic network (shares Zcash's network magic; P2P port `8033`).
+- ✅ Syncs and validates the chain via checkpoints, including the Equihash (200,9) → (192,7)
+  fork at block **585,318** and Zclassic's difficulty algorithm.
+- ✅ Serves blockchain/network/mempool JSON-RPC methods.
 
-The `-p 8233:8233` flag exposes the P2P port so other Zcash nodes can connect to
-yours, and `-v` persists the chain state across restarts (use port `18233` for
-Testnet). For more information, read our [Docker
-documentation](https://zebra.zfnd.org/user/docker.html).
+**Known limitation — live-tip following.** Past the last hard-coded checkpoint, Zebra falls
+back to full *semantic* verification, which Zebra-ZCL cannot yet perform for Zclassic
+transactions: `zcash_protocol`'s consensus branch IDs are a closed enum and don't include
+Zclassic's pre-Overwinter / Bubbles / Buttercup branches. As a result the node syncs the
+historical chain up to the checkpoint tip, but cannot semantically validate the most recent
+blocks. Full live-tip validation would require forking `zcash_protocol` / `zcash_primitives`.
+See [`docs/zclassic.md`](docs/zclassic.md) for details.
 
-### Manual Install
+## Building
 
-Building Zebra requires [Rust](https://www.rust-lang.org/tools/install),
-[libclang](https://clang.llvm.org/doxygen/group__CINDEX.html), and a C++
-compiler. Below are quick summaries for installing these dependencies.
-
-[//]: # "The empty lines in the `summary` tag below are required for correct Markdown rendering."
-
-<details><summary>
-
-#### General Instructions for Installing Dependencies
-
-</summary>
-
-1. Install [`cargo` and `rustc`](https://www.rust-lang.org/tools/install).
-2. Install Zebra's build dependencies:
-   - **libclang**, which is a library that comes under various names, typically
-     `libclang`, `libclang-dev`, `llvm`, or `llvm-dev`;
-   - **clang** or another C++ compiler (`g++,` which is for all platforms or
-     `Xcode`, which is for macOS);
-   - **[`protoc`](https://grpc.io/docs/protoc-installation/)** (optional).
-
-</details>
-
-[//]: # "The empty lines in the `summary` tag below are required for correct Markdown rendering."
-
-<details><summary>
-
-#### Dependencies on Arch Linux
-
-</summary>
+Zebra-ZCL builds with a recent stable Rust toolchain. The bundled RocksDB needs a small C++
+workaround on modern toolchains:
 
 ```sh
-sudo pacman -S rust clang protobuf
+# from the repo root
+env CXXFLAGS="$CXXFLAGS -include cstdint" cargo build --release
 ```
 
-Note that the package `clang` includes `libclang` as well. The GCC version on
-Arch Linux has a broken build script in a `rocksdb` dependency. A workaround is:
+A convenience script, [`build.sh`](build.sh), wraps this.
+
+The resulting binary is `target/release/zcld`.
+
+## Running
 
 ```sh
-export CXXFLAGS="$CXXFLAGS -include cstdint"
+zcld start
 ```
 
-</details>
+Configuration lives at `~/.config/zcld.toml` (platform-dependent; see `zcld generate`).
+A minimal config that connects to public Zclassic peers and exposes the RPC:
 
-Once you have the dependencies in place, you can install Zebra with:
+```toml
+[network]
+network = "Mainnet"
+listen_addr = "[::]:8033"
+initial_mainnet_peers = [
+    "74.50.74.102:8033",
+    "205.209.104.118:8033",
+    "140.174.189.17:8033",
+    "142.54.184.106:8033",
+    "51.178.179.75:8033",
+]
+
+[rpc]
+listen_addr = "127.0.0.1:8235"
+
+[state]
+cache_dir = "/path/to/zcld-state"
+```
+
+Generate a full annotated config skeleton with `zcld generate`.
+
+## Talking to the node
+
+Zebra-ZCL has no bundled RPC client, but its JSON-RPC is zcashd-compatible, so any
+`zcash-cli`/`zclassic-cli` works against it. With cookie auth disabled, pass dummy
+credentials:
 
 ```sh
-cargo install --locked zebrad
+zclassic-cli -rpcconnect=127.0.0.1 -rpcport=8235 -rpcuser=x -rpcpassword=x getblockchaininfo
 ```
 
-Alternatively, you can install it from GitHub:
+or plain `curl`:
 
 ```sh
-cargo install --git https://github.com/ZcashFoundation/zebra --tag v4.5.1 zebrad
+curl -s --data-binary '{"jsonrpc":"2.0","id":1,"method":"getblockcount","params":[]}' \
+  -H 'content-type:application/json' http://127.0.0.1:8235/
 ```
 
-You can start Zebra by running
+Supported: `getblockchaininfo`, `getinfo`, `getblock`, `getblockcount`, `getblockhash`,
+`getpeerinfo`, `getrawtransaction`, `getrawmempool`, `sendrawtransaction`, … Wallet RPCs are
+not implemented (this is a validator).
 
-```sh
-zebrad start
-```
+## How it differs from Zebra/Zcash
 
-Refer to the [Building and Installing
-Zebra](https://zebra.zfnd.org/user/install.html) and [Running
-Zebra](https://zebra.zfnd.org/user/run.html) sections in the book for enabling
-optional features, detailed configuration and further details.
+See [`docs/zclassic.md`](docs/zclassic.md) for the full change map. In brief:
 
-## CI/CD Architecture
-
-Zebra uses a comprehensive CI/CD system built on GitHub Actions to ensure code
-quality, maintain stability, and automate routine tasks. Our CI/CD
-infrastructure:
-
-- Runs automated tests on every PR and commit.
-- Manages deployments to various environments.
-- Handles cross-platform compatibility checks.
-- Automates release processes.
-
-For a detailed understanding of our CI/CD system, including workflow diagrams,
-infrastructure details, and best practices, see our [CI/CD Architecture
-Documentation](.github/workflows/README.md).
+| Area | Zcash (Zebra) | Zclassic (Zebra-ZCL) |
+| --- | --- | --- |
+| Genesis | `00040fe8…dce08` | `0007104c…60602` |
+| Equihash | (200, 9) | (200, 9) → (192, 7) at height 585,318 |
+| Overwinter / Sapling | 347,500 / 419,200 | 476,969 / 476,969 |
+| Blossom … NU6.1 | various | disabled (no Zclassic equivalent) |
+| Founders reward | enforced | none |
+| Default P2P port | 8233 | 8033 |
+| Binary | `zebrad` | `zcld` |
+| Network user-agent | `/Zebra:x/` | `/Zebra-ZCL:x/` |
 
 ## Documentation
 
-The Zcash Foundation maintains the following resources documenting Zebra:
+- [`docs/zclassic.md`](docs/zclassic.md) — Zclassic consensus parameters, the full fork
+  change map, build/run details, and the test-gating policy.
+- Upstream Zebra architecture docs (still largely applicable to the engine) live in `book/`.
 
-- The Zebra Book:
-  - [General Introduction](https://zebra.zfnd.org/index.html),
-  - [User Documentation](https://zebra.zfnd.org/user.html),
-  - [Developer Documentation](https://zebra.zfnd.org/dev.html).
+## License & attribution
 
-  - User guides of note:
-    - [Zebra Health Endpoints](https://zebra.zfnd.org/user/health.html) — liveness/readiness checks for Kubernetes and load balancers
+Zebra-ZCL is a fork of [Zebra](https://github.com/ZcashFoundation/zebra) by the
+[Zcash Foundation](https://zfnd.org), and retains Zebra's dual license:
 
-- The [documentation of the public
-  APIs](https://docs.rs/zebrad/latest/zebrad/#zebra-crates) for the latest
-  releases of the individual Zebra crates.
+- [MIT license](LICENSE-MIT)
+- [Apache License, Version 2.0](LICENSE-APACHE)
 
-- The [documentation of the internal APIs](https://zebra.zfnd.org/internal)
-  for the `main` branch of the whole Zebra monorepo.
-
-## User support
-
-If Zebra doesn't behave the way you expected, [open an
-issue](https://github.com/ZcashFoundation/zebra/issues/new/choose). We regularly
-triage new issues and we will respond. We maintain a list of known issues in the
-[Troubleshooting](https://zebra.zfnd.org/user/troubleshooting.html) section of
-the book.
-
-If you want to chat with us, [Join the Zcash Foundation Discord
-Server](https://discord.com/invite/aRgNRVwsM8) and find the "zebra-support"
-channel.
-
-## Security
-
-Zebra has a [responsible disclosure
-policy](https://github.com/ZcashFoundation/zebra/blob/main/SECURITY.md), which
-we encourage security researchers to follow.
-
-## License
-
-Zebra is distributed under the terms of both the MIT license and the Apache
-License (Version 2.0). Some Zebra crates are distributed under the [MIT license
-only](LICENSE-MIT), because some of their code was originally from MIT-licensed
-projects. See each crate's directory for details.
-
-See [LICENSE-APACHE](LICENSE-APACHE) and [LICENSE-MIT](LICENSE-MIT).
+See [`NOTICE`](NOTICE) for attribution. Upstream Zebra remains the canonical Zcash node;
+this fork targets the Zclassic chain only and is not affiliated with or endorsed by the
+Zcash Foundation.

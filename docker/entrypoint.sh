@@ -66,19 +66,19 @@ if [[ -n ${CONFIG_FILE_PATH} && -f ${CONFIG_FILE_PATH} ]]; then
 fi
 
 # Main Script Logic
-# - If "$1" is "--", "-", or "zebrad", run `zebrad` with the remaining params.
+# - If "$1" is "--", "-", "zcld", or "zebrad", run `zcld` with the remaining params.
 # - If "$1" is "test", handle test execution
 # - Otherwise run "$@" directly.
 case "$1" in
---* | -* | zebrad)
+--* | -* | zcld | zebrad)
   shift
-  exec_as_user zebrad "${CONFIG_ARGS[@]}" "$@"
+  exec_as_user zcld "${CONFIG_ARGS[@]}" "$@"
   ;;
 test)
   shift
-  if [[ "$1" == "zebrad" ]]; then
+  if [[ "$1" == "zcld" || "$1" == "zebrad" ]]; then
     shift
-    exec_as_user zebrad "${CONFIG_ARGS[@]}" "$@"
+    exec_as_user zcld "${CONFIG_ARGS[@]}" "$@"
   elif [[ -n "${NEXTEST_PROFILE}" ]]; then
     # All test filtering and scoping logic is handled by .config/nextest.toml
     echo "Running tests with nextest profile: ${NEXTEST_PROFILE}"

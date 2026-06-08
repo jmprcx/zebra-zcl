@@ -3,7 +3,7 @@
 name = "zebrad"
 version = "4.5.1"
 authors.workspace = true
-description = "The Zcash Foundation's independent, consensus-compatible implementation of a Zcash node"
+description = "Zebra-ZCL: a Zclassic validator node, forked from the Zcash Foundation's Zebra"
 license.workspace = true
 repository.workspace = true
 
@@ -22,9 +22,9 @@ rust-version = "1.91"
 
 # Settings that impact runtime behaviour
 
-# make `cargo run` use `zebrad` by default
+# make `cargo run` use the `zcld` binary by default
 # when run in the workspace directory
-default-run = "zebrad"
+default-run = "zcld"
 
 # `cargo release` settings
 [package.metadata.release]

@@ -28,11 +28,12 @@ pub const EOS_PANIC_AFTER: u32 = 105;
 /// The number of days before the end of support where Zebra will display warnings.
 pub const EOS_WARN_AFTER: u32 = EOS_PANIC_AFTER - 14;
 
-/// A string which is part of the panic that will be displayed if Zebra halts.
-pub const EOS_PANIC_MESSAGE_HEADER: &str = "Zebra refuses to run";
+/// A string which is part of the panic that will be displayed if Zebra-ZCL halts.
+pub const EOS_PANIC_MESSAGE_HEADER: &str = "Zebra-ZCL refuses to run";
 
-/// A string which is part of the warning that will be displayed if Zebra release is close to halting.
-pub const EOS_WARN_MESSAGE_HEADER: &str = "Your Zebra release is too old and it will stop running";
+/// A string which is part of the warning that will be displayed if the Zebra-ZCL release is close to halting.
+pub const EOS_WARN_MESSAGE_HEADER: &str =
+    "Your Zebra-ZCL release is too old and it will stop running";
 
 /// The amount of time between end of support checks.
 const CHECK_INTERVAL: Duration = Duration::from_secs(60 * 60);
@@ -63,7 +64,7 @@ pub async fn start(
 
 /// Check if the current release is too old and panic if so.
 pub fn check(tip_height: Height, network: &Network) {
-    info!("Checking if Zebra release is inside support range ...");
+    info!("Checking if Zebra-ZCL release is inside support range ...");
 
     // Get the current block spacing
     let target_block_spacing = NetworkUpgrade::target_spacing_for_height(network, tip_height);
@@ -82,16 +83,16 @@ pub fn check(tip_height: Height, network: &Network) {
         panic!(
             "{EOS_PANIC_MESSAGE_HEADER} if the release date is older than {EOS_PANIC_AFTER} days. \
             \nRelease name: {}, Estimated release height: {ESTIMATED_RELEASE_HEIGHT} \
-            \nHint: Download and install the latest Zebra release from: https://github.com/ZcashFoundation/zebra/releases/latest",
+            \nHint: Download and install the latest Zebra-ZCL release from: https://github.com/z-classic/zebra-zcl/releases/latest",
             release_version()
         );
     } else if tip_height > warn_height {
         warn!(
             "{EOS_WARN_MESSAGE_HEADER} at block {}. \
             \nRelease name: {}, Estimated release height: {ESTIMATED_RELEASE_HEIGHT} \
-            \nHint: Download and install the latest Zebra release from: https://github.com/ZcashFoundation/zebra/releases/latest", panic_height.0, release_version()
+            \nHint: Download and install the latest Zebra-ZCL release from: https://github.com/z-classic/zebra-zcl/releases/latest", panic_height.0, release_version()
         );
     } else {
-        info!("Zebra release is supported until block {}, please report bugs at https://github.com/ZcashFoundation/zebra/issues", panic_height.0);
+        info!("Zebra-ZCL release is supported until block {}, please report bugs at https://github.com/z-classic/zebra-zcl/issues", panic_height.0);
     }
 }

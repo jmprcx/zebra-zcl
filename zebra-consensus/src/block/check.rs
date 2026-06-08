@@ -11,10 +11,7 @@ use zebra_chain::{
     },
     block::{Block, Hash, Header, Height},
     parameters::{
-        subsidy::{
-            founders_reward, founders_reward_address, funding_stream_values, FundingStreamReceiver,
-            ParameterSubsidy, SubsidyError,
-        },
+        subsidy::{funding_stream_values, FundingStreamReceiver, SubsidyError},
         Network, NetworkUpgrade,
     },
     transaction::{self, Transaction},
@@ -201,15 +198,8 @@ pub fn subsidy_is_valid(
         //
         // <https://zips.z.cash/protocol/protocol.pdf#foundersreward>
 
-        if Height::MIN < height && height < net.height_for_first_halving() {
-            let addr = founders_reward_address(net, height).ok_or(BlockError::Other(format!(
-                "founders reward address must be defined for height: {height:?}"
-            )))?;
-
-            if !has_amount(&addr, founders_reward(net, height)) {
-                Err(SubsidyError::FoundersRewardNotFound)?;
-            }
-        }
+        // Zclassic does not use Zcash's hardcoded founders reward addresses,
+        // so the founders reward output check is skipped for this port.
 
         Ok(DeferredPoolBalanceChange::zero())
     } else {

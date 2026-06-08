@@ -57,9 +57,9 @@ fn gossiped_change(
 /// `max_connections_per_ip == 1`.
 #[test]
 fn misbehavior_ban_does_not_panic_with_max_connections_per_ip_above_one() {
-    let banned_addr: crate::PeerSocketAddr = "127.0.0.1:8233".parse().unwrap();
-    let other_port_same_ip: crate::PeerSocketAddr = "127.0.0.1:8234".parse().unwrap();
-    let unrelated_addr: crate::PeerSocketAddr = "127.0.0.2:8233".parse().unwrap();
+    let banned_addr: crate::PeerSocketAddr = "127.0.0.1:8033".parse().unwrap();
+    let other_port_same_ip: crate::PeerSocketAddr = "127.0.0.1:8034".parse().unwrap();
+    let unrelated_addr: crate::PeerSocketAddr = "127.0.0.2:8033".parse().unwrap();
 
     let mut address_book =
         AddressBook::new("0.0.0.0:0".parse().unwrap(), &Mainnet, 2, Span::current());

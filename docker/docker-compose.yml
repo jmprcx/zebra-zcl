@@ -1,7 +1,11 @@
 services:
-  zebra:
-    container_name: zebra
-    image: zfnd/zebra
+  zcld:
+    container_name: zcld
+    # No published image yet for this fork: build the zcld runtime image locally.
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile
+      target: runtime
     platform: linux/amd64
     restart: unless-stopped
     deploy:
@@ -12,33 +16,31 @@ services:
     env_file:
       - .env
     volumes:
-      - zebrad-cache:/home/zebra/.cache/zebra
-    # Having `tty` set to true makes Zebra use colored logs.
+      - zcld-cache:/home/zebra/.cache/zebra
+    # Having `tty` set to true makes Zebra-ZCL use colored logs.
     tty: true
     # ! Comment out the `configs` mapping below to use the environment variables in the
     # ! `.env` file, instead of the default configuration file.
     configs:
-      - source: zebra-config
-        target: /home/zebra/.config/zebrad.toml
+      - source: zcld-config
+        target: /home/zebra/.config/zcld.toml
 
     # P2P port for inbound peer connections (recommended).
     ports:
-      - "8233:8233"   # P2P on Mainnet (use 18233:18233 for Testnet)
+      - "8033:8033"   # Zclassic P2P (Mainnet)
 
     # Uncomment any of these to expose additional services:
-    #   - "18233:18233" # P2P on Testnet
-    #   - "8232:8232"   # RPC endpoint on Mainnet
-    #   - "18232:18232" # RPC endpoint on Testnet
+    #   - "8235:8235"   # RPC endpoint
     #   - "9999:9999"   # Metrics
     #   - "3000:3000"   # Tracing
     #   - "8080:8080"   # Health endpoints (/healthy, /ready)
 
 configs:
-  zebra-config:
+  zcld-config:
     #! To customize the default configuration, edit this file before starting
     #! the container.
-    file: ./default-zebra-config.toml
+    file: ./default-zcld-config.toml
 
 volumes:
-  zebrad-cache:
+  zcld-cache:
     driver: local

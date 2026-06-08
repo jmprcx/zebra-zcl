@@ -247,6 +247,7 @@ fn checkpoint_list_load_hard_coded() -> Result<(), BoxError> {
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn checkpoint_list_hard_coded_mandatory_mainnet() -> Result<(), BoxError> {
     checkpoint_list_hard_coded_mandatory(Mainnet)
 }

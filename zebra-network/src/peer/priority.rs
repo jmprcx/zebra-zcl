@@ -79,7 +79,7 @@ impl PeerPreference {
         // This check only prefers the configured network, because
         // address_is_valid_for_outbound_connections() rejects the port used by the other network.
         let canonical_port =
-            AttributePreference::preferred_from([8232, 18232].contains(&peer_addr.port()));
+            AttributePreference::preferred_from([8033, 18233].contains(&peer_addr.port()));
 
         Ok(PeerPreference { canonical_port })
     }
@@ -127,11 +127,11 @@ pub fn address_is_valid_for_inbound_listeners(
             return Ok(());
         }
 
-        if listener_addr.port() == 8232 {
+        if listener_addr.port() == 8233 {
             return Err(
                 "invalid peer port: port is for Mainnet, but this node is configured for Testnet",
             );
-        } else if listener_addr.port() == 18232 {
+        } else if listener_addr.port() == 18233 {
             return Err(
                 "invalid peer port: port is for Testnet, but this node is configured for Mainnet",
             );
@@ -143,9 +143,9 @@ pub fn address_is_valid_for_inbound_listeners(
         return Err(
             "invalid peer port: port is for Regtest, but Zebra does not support that network",
         );
-    } else if [8033, 18033, 16125, 26125].contains(&listener_addr.port()) {
+    } else if [8233, 18232, 16125, 26125].contains(&listener_addr.port()) {
         // These coins use the same network magic numbers as Zcash, so we have to reject them by port:
-        // - ZClassic: 8033/18033
+        // - Zcash: 8033/18033
         //   https://github.com/ZclassicCommunity/zclassic/blob/504362bbf72400f51acdba519e12707da44138c2/src/chainparams.cpp#L130
         // - Flux/ZelCash: 16125/26125
         return Err("invalid peer port: port is for a non-Zcash coin");

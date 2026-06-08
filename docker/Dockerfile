@@ -31,12 +31,15 @@ SHELL ["/bin/bash", "-xo", "pipefail", "-c"]
 # Make the build platform available as a variable
 ARG BUILDPLATFORM
 
-# Install zebra build deps
+# Install Zebra-ZCL build deps
 RUN apt-get -qq update && \
     apt-get -qq install -y --no-install-recommends \
     libclang-dev \
     protobuf-compiler \
     && rm -rf /var/lib/apt/lists/* /tmp/*
+
+# RocksDB's bundled C++ needs <cstdint> explicitly included on modern GCC (trixie / GCC 14+).
+ENV CXXFLAGS="-include cstdint"
 
 # Build arguments and variables
 ARG CARGO_INCREMENTAL
@@ -108,7 +111,7 @@ COPY --link --chown=${UID}:${GID} ./ ${HOME}
 RUN [ -n "${SHORT_SHA}" ] && export SHORT_SHA="${SHORT_SHA}" || true; \
     cargo nextest run --locked --release --no-run --features "${FEATURES}" && \
     # Copy binaries to standard location
-    cp ${CARGO_TARGET_DIR}/release/zebrad /usr/local/bin && \
+    cp ${CARGO_TARGET_DIR}/release/zcld /usr/local/bin && \
     # Only copy zebra-checkpoints if the feature is enabled
     if echo "${FEATURES}" | grep -q "zebra-checkpoints"; then \
         cp ${CARGO_TARGET_DIR}/release/zebra-checkpoints /usr/local/bin; \
@@ -116,9 +119,6 @@ RUN [ -n "${SHORT_SHA}" ] && export SHORT_SHA="${SHORT_SHA}" || true; \
     # Set proper ownership
     chown -R ${UID}:${GID} ${CARGO_HOME} && \
     chown -R ${UID}:${GID} ${CARGO_TARGET_DIR}
-
-# Copy the lightwalletd binary and source files to be able to run tests
-COPY --link --from=electriccoinco/lightwalletd:v0.4.17 /usr/local/bin/lightwalletd /usr/local/bin/
 
 COPY --link --chown=${UID}:${GID} ./docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
@@ -159,8 +159,8 @@ RUN --mount=type=bind,source=tower-batch-control,target=tower-batch-control \
     --mount=type=cache,target=${CARGO_TARGET_DIR} \
     --mount=type=cache,target=${CARGO_HOME} \
     [ -n "${SHORT_SHA}" ] && export SHORT_SHA="${SHORT_SHA}" || true; \
-    cargo build --locked --release --features "${FEATURES}" --package zebrad --bin zebrad && \
-    cp ${CARGO_TARGET_DIR}/release/zebrad /usr/local/bin
+    cargo build --locked --release --features "${FEATURES}" --package zebrad --bin zcld && \
+    cp ${CARGO_TARGET_DIR}/release/zcld /usr/local/bin
 
 # This stage starts from scratch using Debian and copies the built zebrad binary
 # from the `release` stage along with other binaries and files.
@@ -212,11 +212,11 @@ RUN chown -R ${UID}:${GID} ${HOME}
 # User with UID=${UID} is created above and used via setpriv in entrypoint.sh.
 # setpriv is part of util-linux, already included in debian:trixie-slim.
 
-COPY --link --from=release /usr/local/bin/zebrad /usr/local/bin/
+COPY --link --from=release /usr/local/bin/zcld /usr/local/bin/
 COPY --link --chown=${UID}:${GID} ./docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
 ENTRYPOINT [ "entrypoint.sh" ]
-CMD ["zebrad"]
+CMD ["zcld"]
 
 # TODO: Add a `monitoring` stage
 #

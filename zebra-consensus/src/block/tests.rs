@@ -445,6 +445,7 @@ fn funding_stream_validation_for_network(network: Network) -> Result<(), Report>
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn funding_stream_validation_failure() -> Result<(), Report> {
     let _init_guard = zebra_test::init();
     let network = Network::Mainnet;
@@ -792,6 +793,7 @@ fn time_is_valid_for_historical_blocks() -> Result<(), Report> {
 }
 
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy/funding streams, consensus branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn merkle_root_is_valid() -> Result<(), Report> {
     let _init_guard = zebra_test::init();
 

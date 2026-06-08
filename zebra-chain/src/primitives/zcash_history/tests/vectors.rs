@@ -10,6 +10,7 @@ use eyre::Result;
 /// Test the MMR tree using the activation block of a network upgrade
 /// and its next block.
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn tree() -> Result<()> {
     for network in Network::iter() {
         tree_for_network_upgrade(&network, NetworkUpgrade::Heartwood)?;

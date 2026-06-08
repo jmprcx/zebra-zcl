@@ -546,25 +546,22 @@ impl Config {
 impl Default for Config {
     fn default() -> Config {
         let mainnet_peers = [
-            "dnsseed.str4d.xyz:8233",
-            "dnsseed.z.cash:8233",
-            "mainnet.seeder.shieldedinfra.net:8233",
-            "mainnet.seeder.zfnd.org:8233",
+            "dnsseed.zclnet.net:8033",
+            "dnsseed.zslp.org:8033",
+            "74.50.74.102:8033",
+            "205.209.104.118:8033",
         ]
         .iter()
         .map(|&s| String::from(s))
         .collect();
 
-        let testnet_peers = [
-            "dnsseed.testnet.z.cash:18233",
-            "testnet.seeder.zfnd.org:18233",
-        ]
-        .iter()
-        .map(|&s| String::from(s))
-        .collect();
+        let testnet_peers = ["167.71.172.5:18233"]
+            .iter()
+            .map(|&s| String::from(s))
+            .collect();
 
         Config {
-            listen_addr: "[::]:8233"
+            listen_addr: "[::]:8033"
                 .parse()
                 .expect("Hardcoded address should be parseable"),
             external_addr: None,

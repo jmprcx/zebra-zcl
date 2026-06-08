@@ -1,10 +1,10 @@
-//! `generate` subcommand - generates a default `zebrad.toml` config.
+//! `generate` subcommand - generates a default `zcld.toml` config.
 
 use crate::config::ZebradConfig;
 use abscissa_core::{Command, Runnable};
 use clap::Parser;
 
-/// Generate a default `zebrad.toml` configuration
+/// Generate a default `zcld.toml` configuration
 #[derive(Command, Debug, Default, Parser)]
 pub struct GenerateCmd {
     /// The file to write the generated config to.
@@ -51,7 +51,7 @@ impl Runnable for GenerateCmd {
 #      - ZEBRA_METRICS__ENDPOINT_ADDR=0.0.0.0:9999
 #
 # 2. Configuration file (TOML format)
-#    - At the path specified via -c flag, e.g. `zebrad -c myconfig.toml start`, or
+#    - At the path specified via -c flag, e.g. `zcld -c myconfig.toml start`, or
 #    - At the default path in the user's preference directory (platform-dependent, see below)
 #
 # 3. Hard-coded defaults (lowest precedence)
@@ -61,9 +61,9 @@ impl Runnable for GenerateCmd {
 #
 # | Platform | Value                                 | Example                                        |
 # | -------- | ------------------------------------- | ---------------------------------------------- |
-# | Linux    | `$XDG_CONFIG_HOME` or `$HOME/.config` | `/home/alice/.config/zebrad.toml`              |
-# | macOS    | `$HOME/Library/Preferences`           | `/Users/Alice/Library/Preferences/zebrad.toml` |
-# | Windows  | `{FOLDERID_RoamingAppData}`           | `C:\Users\Alice\AppData\Local\zebrad.toml`     |
+# | Linux    | `$XDG_CONFIG_HOME` or `$HOME/.config` | `/home/alice/.config/zcld.toml`              |
+# | macOS    | `$HOME/Library/Preferences`           | `/Users/Alice/Library/Preferences/zcld.toml` |
+# | Windows  | `{FOLDERID_RoamingAppData}`           | `C:\Users\Alice\AppData\Local\zcld.toml`     |
 
 "
         .to_owned();

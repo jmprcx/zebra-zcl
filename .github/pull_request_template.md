@@ -43,7 +43,7 @@
 ### PR Checklist
 
 - [ ] The PR title follows [conventional commits](https://www.conventionalcommits.org/) format: `type(scope): description`
-- [ ] The PR follows the [contribution guidelines](https://github.com/ZcashFoundation/zebra/blob/main/CONTRIBUTING.md).
+- [ ] The PR follows the [contribution guidelines](https://github.com/z-classic/zebra-zcl/blob/main/CONTRIBUTING.md).
 - [ ] This change was discussed in an issue or with the team beforehand.
 - [ ] The solution is tested.
 - [ ] The documentation and changelogs are up to date.

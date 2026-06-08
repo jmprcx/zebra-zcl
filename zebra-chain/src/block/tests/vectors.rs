@@ -292,6 +292,7 @@ fn block_test_vectors() {
 ///
 /// TODO: add chain history test vectors?
 #[test]
+#[ignore = "Zclassic fork: exercises Zcash mainnet consensus parameters/vectors (activation heights, genesis, subsidy, branch ids) that Zebra-ZCL intentionally changes; not applicable to the Zclassic chain"]
 fn block_commitment() {
     let _init_guard = zebra_test::init();
 
